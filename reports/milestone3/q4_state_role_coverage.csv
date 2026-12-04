@@ -1,0 +1,60 @@
+state_code,role,no_local_listed_source,salary_observed,source_omitted,unresolved_source_pay,ad_state_links,observed_pct,pct_if_all_unknown_have_salary,meets_role_floor
+CA,ai product manager,7,18,0,8,33,54.54545454545455,100.0,True
+CA,ai research scientist,19,18,0,38,75,24.0,100.0,True
+CA,data / bi analyst,17,84,0,39,140,60.0,100.0,True
+CA,data engineer,9,79,0,14,102,77.45098039215686,100.0,True
+CA,data scientist,38,102,0,11,151,67.54966887417218,100.0,True
+CA,ml / ai engineer,36,205,0,37,278,73.7410071942446,100.0,True
+GA,ai product manager,3,3,0,1,7,42.857142857142854,100.0,False
+GA,data / bi analyst,11,33,7,33,84,39.285714285714285,91.66666666666667,True
+GA,data engineer,2,35,1,21,59,59.32203389830509,98.30508474576271,True
+GA,data scientist,31,19,0,27,77,24.675324675324674,100.0,True
+GA,ml / ai engineer,18,38,0,17,73,52.054794520547944,100.0,True
+IL,ai product manager,2,5,0,1,8,62.5,100.0,False
+IL,ai research scientist,0,1,0,1,2,50.0,100.0,False
+IL,data / bi analyst,12,46,1,22,81,56.79012345679013,98.76543209876543,True
+IL,data engineer,6,40,0,9,55,72.72727272727273,100.0,True
+IL,data scientist,21,31,0,15,67,46.26865671641791,100.0,True
+IL,ml / ai engineer,23,46,0,10,79,58.22784810126582,100.0,True
+MA,ai product manager,2,5,0,6,13,38.46153846153846,100.0,True
+MA,ai research scientist,4,6,0,0,10,60.0,100.0,True
+MA,data / bi analyst,11,40,0,26,77,51.94805194805195,100.0,True
+MA,data engineer,8,32,0,4,44,72.72727272727273,100.0,True
+MA,data scientist,7,57,1,10,75,76.0,98.66666666666667,True
+MA,ml / ai engineer,18,81,0,10,109,74.31192660550458,100.0,True
+NC,ai product manager,9,6,2,4,21,28.571428571428573,90.47619047619048,True
+NC,ai research scientist,1,0,0,0,1,0.0,100.0,False
+NC,data / bi analyst,15,27,0,45,87,31.03448275862069,100.0,True
+NC,data engineer,5,38,0,20,63,60.317460317460316,100.0,True
+NC,data scientist,29,32,1,23,85,37.64705882352941,98.82352941176471,True
+NC,ml / ai engineer,22,27,0,21,70,38.57142857142857,100.0,True
+NY,ai product manager,8,21,0,9,38,55.26315789473684,100.0,True
+NY,ai research scientist,16,4,0,2,22,18.181818181818183,100.0,True
+NY,data / bi analyst,26,70,0,19,115,60.869565217391305,100.0,True
+NY,data engineer,17,68,0,7,92,73.91304347826087,100.0,True
+NY,data scientist,42,82,0,10,134,61.19402985074627,100.0,True
+NY,ml / ai engineer,52,138,0,14,204,67.6470588235294,100.0,True
+PA,ai product manager,1,4,0,5,10,40.0,100.0,True
+PA,ai research scientist,1,0,0,3,4,0.0,100.0,False
+PA,data / bi analyst,14,27,3,51,95,28.42105263157895,96.84210526315789,True
+PA,data engineer,3,29,0,23,55,52.72727272727273,100.0,True
+PA,data scientist,20,31,0,29,80,38.75,100.0,True
+PA,ml / ai engineer,11,42,1,13,67,62.6865671641791,98.50746268656717,True
+TX,ai product manager,10,5,0,2,17,29.41176470588235,100.0,True
+TX,ai research scientist,4,1,0,2,7,14.285714285714286,100.0,False
+TX,data / bi analyst,16,43,3,47,109,39.44954128440367,97.24770642201835,True
+TX,data engineer,22,46,1,31,100,46.0,99.0,True
+TX,data scientist,33,26,0,49,108,24.074074074074073,100.0,True
+TX,ml / ai engineer,46,66,0,28,140,47.142857142857146,100.0,True
+VA,ai product manager,0,3,0,1,4,75.0,100.0,False
+VA,ai research scientist,3,1,0,2,6,16.666666666666668,100.0,False
+VA,data / bi analyst,10,77,0,20,107,71.96261682242991,100.0,True
+VA,data engineer,4,76,1,11,92,82.6086956521739,98.91304347826087,True
+VA,data scientist,20,75,2,21,118,63.559322033898304,98.30508474576271,True
+VA,ml / ai engineer,10,105,0,5,120,87.5,100.0,True
+WA,ai product manager,2,1,0,1,4,25.0,100.0,False
+WA,ai research scientist,10,11,0,7,28,39.285714285714285,100.0,True
+WA,data / bi analyst,23,33,0,23,79,41.77215189873418,100.0,True
+WA,data engineer,7,31,0,5,43,72.09302325581395,100.0,True
+WA,data scientist,38,42,0,4,84,50.0,100.0,True
+WA,ml / ai engineer,29,53,0,21,103,51.45631067961165,100.0,True

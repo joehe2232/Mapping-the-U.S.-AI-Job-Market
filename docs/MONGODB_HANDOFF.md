@@ -1,5 +1,7 @@
 # MongoDB status and teammate access
 
+**Milestone 3.** Open `ai_job_market.dataset_catalog` in Atlas or Compass for the live collection guide and version filters. For integrated SQL tables and the recording sequence, see the [Milestone 3 serving guide](MILESTONE3_SERVING_GUIDE.md).
+
 MongoDB has now been connected, inspected, populated and validated. The configured database is **`ai_job_market`** on **`aijobmarketcluster.7irkp1a.mongodb.net`**. Original data was preserved, and no PostgreSQL tables were removed.
 
 | Collection | Verified contents for the current source/version |

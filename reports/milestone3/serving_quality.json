@@ -1,0 +1,87 @@
+{
+  "postgresql": {
+    "batch_id": "hc_c23c7bb86f43c8505bb8",
+    "row_counts": {
+      "release": 1,
+      "ad": 2815,
+      "ad_metro": 6748,
+      "metro_soc": 378,
+      "ad_metro_pay": 1072,
+      "ad_skill": 11171,
+      "role_skill_reference": 126,
+      "ad_state_salary": 4211
+    },
+    "checks": {
+      "one_active_release": true,
+      "ad_groups_match_membership": true,
+      "all_provider_members_preserved": true,
+      "pay_ranges_valid": true,
+      "pay_has_correct_metro_and_ad_parent": true,
+      "location_associations_and_bls_keys_align": true,
+      "source_salary_categories_valid": true,
+      "reference_grid_all_roles_and_skills": true,
+      "all_mentions_have_reference_grid_keys": true,
+      "pay_count_matches_milestone_2": true,
+      "existing_named_serving_readers_can_read_analytics": true
+    },
+    "existing_team_read_roles_verified": 1
+  },
+  "mongodb": {
+    "database": "ai_job_market",
+    "collections": [
+      {
+        "_id": "raw_pages",
+        "filter": {
+          "source_snapshot": "hc_source_eea46d64c7da954d7bab"
+        },
+        "row_grain": "One original API response page",
+        "document_count": 251,
+        "purpose": "Original JSON wrapper under payload with query and file provenance.",
+        "related_serving_layer": "PostgreSQL analytics"
+      },
+      {
+        "_id": "collection_manifests",
+        "filter": {
+          "source_snapshot": "hc_source_eea46d64c7da954d7bab"
+        },
+        "row_grain": "One original manifest or checkpoint",
+        "document_count": 2,
+        "purpose": "Collection settings, progress and acquisition counts.",
+        "related_serving_layer": "PostgreSQL analytics"
+      },
+      {
+        "_id": "clean_job_summaries",
+        "filter": {
+          "source_snapshot": "hc_source_eea46d64c7da954d7bab",
+          "clean_version": "mc_e6b15bd4d4ef57ed176b"
+        },
+        "row_grain": "One canonical provider job per version",
+        "document_count": 3705,
+        "purpose": "Clean text and dates, query provenance and nested locations.",
+        "related_serving_layer": "PostgreSQL analytics"
+      },
+      {
+        "_id": "clean_pay_ranges",
+        "filter": {
+          "source_snapshot": "hc_source_eea46d64c7da954d7bab",
+          "clean_version": "mc_e6b15bd4d4ef57ed176b"
+        },
+        "row_grain": "One source pay range per version",
+        "document_count": 27771,
+        "purpose": "Decimal dollar amounts, original currency/period and eligibility.",
+        "related_serving_layer": "PostgreSQL analytics"
+      },
+      {
+        "_id": "ingestion_runs",
+        "filter": {
+          "source_snapshot": "hc_source_eea46d64c7da954d7bab",
+          "clean_version": "mc_e6b15bd4d4ef57ed176b"
+        },
+        "row_grain": "One completed import per snapshot and version",
+        "document_count": 1,
+        "purpose": "Version and counts for the original and processed collections.",
+        "related_serving_layer": "PostgreSQL analytics"
+      }
+    ]
+  }
+}

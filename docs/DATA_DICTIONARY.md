@@ -1,5 +1,7 @@
 # Milestone 2 schema and cleaning rules
 
+For the final analysis schema, start with `analytics.dataset_catalog` in PostgreSQL and the [Milestone 3 serving guide](MILESTONE3_SERVING_GUIDE.md). The `serving.*` views below are the earlier integration layer.
+
 `raw` preserves tabular source values. `staging` contains flattened, versioned Headcount snapshots and their provenance. `clean` applies types/flags and selects the active batch. Its `postings`, `posting_locations`, `source_postings` and `pay_ranges` relations are typed, indexed **materialized views** persisted for reliable query performance; other clean relations are views. `serving` contains initial integrations for checking that the sources can work together. `audit` records file and batch identities. These are data-preparation outputs, not final findings.
 
 ## Reference data

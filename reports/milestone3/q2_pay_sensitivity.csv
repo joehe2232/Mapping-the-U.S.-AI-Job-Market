@@ -1,0 +1,19 @@
+role,variant,distinct_ads,leading_employer,median_gap_pct
+ai product manager,One vote per ad,27,Hyatt Corporation,-19.264079855164653
+ai product manager,"One vote per ad, leading employer removed",23,Hyatt Corporation,-19.264079855164653
+ai product manager,"One vote per ad, unresolved identity excluded",27,Hyatt Corporation,-19.264079855164653
+ai research scientist,One vote per ad,22,Apple,17.56283428787807
+ai research scientist,"One vote per ad, leading employer removed",15,Apple,17.56283428787807
+ai research scientist,"One vote per ad, unresolved identity excluded",22,Apple,17.56283428787807
+data / bi analyst,One vote per ad,172,Capital One,-13.96643891967982
+data / bi analyst,"One vote per ad, leading employer removed",167,Capital One,-15.090875711400772
+data / bi analyst,"One vote per ad, unresolved identity excluded",168,Capital One,-15.152960593483645
+data engineer,One vote per ad,109,Capital One,9.15628611788879
+data engineer,"One vote per ad, leading employer removed",97,Capital One,8.05444436910977
+data engineer,"One vote per ad, unresolved identity excluded",109,Capital One,9.15628611788879
+data scientist,One vote per ad,200,Walmart,29.184525508827004
+data scientist,"One vote per ad, leading employer removed",183,Walmart,31.54034229828851
+data scientist,"One vote per ad, unresolved identity excluded",193,Walmart,28.2796011230516
+ml / ai engineer,One vote per ad,162,NewsBreak,34.320760143457804
+ml / ai engineer,"One vote per ad, leading employer removed",152,NewsBreak,35.14401512519651
+ml / ai engineer,"One vote per ad, unresolved identity excluded",160,NewsBreak,34.60934007604126

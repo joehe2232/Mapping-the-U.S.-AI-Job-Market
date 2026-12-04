@@ -1,16 +1,35 @@
 # Mapping the U.S. AI Job Market
 
-95-815 Data Engineering, Fall 2026, SecB2 Group 07. Data collection, PostgreSQL ingestion and initial cleaning for Milestone 2.
+95-815 Data Engineering, Fall 2026, SecB2 Group 07. Collection, cleaning, serving and analysis for Milestones 2 and 3.
 
 The project connects AI/data job postings with official occupational employment, wages and skill examples. The six role groups are data scientist, ML/AI engineer, data/BI analyst, data engineer, AI research scientist and AI product manager. Broad data roles are included as in the proposal; a data analyst posting does not necessarily involve AI.
 
-## Scope and current status
+## Start here for Milestone 3
 
-Milestone 2 is due **November 23, 2026 at 11:59 p.m.** The assignment requires a **3–4 page PDF** carrying forward the proposal and adding actual sources, sizes, storage choices and initial quality/cleaning, plus a **5 minute demonstration video**. The data work here supports requirements A–D. The team still owns the submission PDF/video, shared meeting notes and final analysis/presentation. Final charts, conclusions, production scheduling and a complete serving design belong to Milestone 3.
+| Task | Open |
+|---|---|
+| Walk through the serving tables and all four experiments | [Executed Milestone 3 notebook](notebooks/Milestone3_Serving_and_Analysis.ipynb) or [HTML with embedded outputs](reports/milestone3/Milestone3_Serving_and_Analysis.html) |
+| Retrieve data in pgAdmin or MongoDB Atlas/Compass | [Milestone 3 serving guide](docs/MILESTONE3_SERVING_GUIDE.md). Start with PostgreSQL `analytics.dataset_catalog` or MongoDB `ai_job_market.dataset_catalog`. |
+| Choose figures and tables for the report or recording | [Research questions and results index](docs/MILESTONE3_SERVING_GUIDE.md#analysis-choices-and-results-to-consider), [CSV tables](reports/milestone3/), and [PNG/SVG figures](reports/milestone3/figures/) |
+| Inspect original sources and observe cleaning | [Milestone 2 notebook](notebooks/Milestone2_Data_Walkthrough.ipynb), [HTML walkthrough](reports/Milestone2_Data_Walkthrough.html), and [collection and cleaning guide](docs/DATA_COLLECTION_AND_CLEANING_GUIDE.md) |
+| Check validation and provenance | [Serving checks](reports/milestone3/serving_quality.json), [analysis release and checks](reports/milestone3/analysis_run.json), [Milestone 2 PostgreSQL QA](reports/data_quality.json), and [MongoDB QA](reports/mongodb_quality.json) |
 
-**Completed:** acquisition of three complementary real datasets; PostgreSQL raw ingestion, flattening, SQL cleaning and integration; MongoDB original-page ingestion and aggregation cleaning; cross-store validation; and an executed notebook with schema visuals and before/after examples. **Pending:** individual teammate database/network access, a shared cloud backup of government archives/other local originals, and the team's PDF/video submission. Headcount's raw JSON is now stored in the shared MongoDB deployment; local files remain unchanged.
+Part E is covered by labeled serving tables, a reproducible Python analysis and figures answering geography, pay, skill and salary evidence questions. The serving release has 2,815 grouped ads. The analyses describe the November 2026 title-capped sample from ten queried states. The report and presentation can use the saved outputs without running code.
 
-Start with the [executed notebook](notebooks/Milestone2_Data_Walkthrough.ipynb) or [browser-readable HTML](reports/Milestone2_Data_Walkthrough.html) for the report/video. The [collection, cleaning and access guide](docs/DATA_COLLECTION_AND_CLEANING_GUIDE.md) explains why/how decisions were made and exact database/collection/table/file locations. Read [the audit](docs/MILESTONE2_DATA_AUDIT.md) for suitability and limits, [the dictionary](docs/DATA_DICTIONARY.md) for grains and [the MongoDB handoff](docs/MONGODB_HANDOFF.md) for completed setup and remaining teammate access. Evidence is in [PostgreSQL QA](reports/data_quality.json), [MongoDB/cross-store QA](reports/mongodb_quality.json), and `reports/*.csv`.
+## Reproduce Milestone 3 on the existing databases
+
+In PowerShell, open the repository root. If you need a new environment, run `py -3 -m venv .venv`. Use Python 3.11 or newer. Copy `.env.example` to `.env` on new setups and enter your authorized connection settings. To read the notebook offline, open the saved HTML or run the notebook with `LIVE = False`.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-notebook.txt
+.\.venv\Scripts\python.exe scripts/build_analytics.py
+.\.venv\Scripts\python.exe scripts/analyze_market.py
+.\.venv\Scripts\python.exe scripts/build_milestone3_demo.py
+```
+
+1. [Build serving tables](scripts/build_analytics.py) runs [the serving SQL](sql/build_analytics.sql), verifies row grains, and publishes the PostgreSQL `analytics` snapshot in one transaction. It also publishes the MongoDB collection guide. Use `--postgres-only` for a SQL-only refresh. For cross-platform use, substitute the virtual environment's Python executable.
+2. [Run the experiments](scripts/analyze_market.py) reads the published batch in one read-only transaction, checks the batch against the catalog, and confirms the active clean batch for accounts with audit access. [Figure code](scripts/plot_market_analysis.py) generates PNGs and SVGs from those same results.
+3. [Build the walkthrough](scripts/build_milestone3_demo.py) executes the saved release demo and exports the browser copy. With `LIVE = True`, the notebook recalculates from the databases and reads their catalogs. Run these three steps after activating a different cleaned batch so the table release, exports and examples agree.
 
 ## What changed since Milestone 1
 
@@ -24,7 +43,7 @@ Start with the [executed notebook](notebooks/Milestone2_Data_Walkthrough.ipynb) 
 | MongoDB raw JSON + PostgreSQL tables | **Both implemented:** `ai_job_market.raw_pages` in MongoDB; government raw cells and Headcount derivatives in PostgreSQL | MongoDB now performs actual initial aggregation cleaning into separate job/salary collections. Relational derivatives are retained as allowed by D17/D19; the JSON source remains semi-structured. Government-archive shared backup and individual teammate access still need confirmation. |
 | Title-to-SOC mapping assumed fairly direct | One direct title mapping and five **explicit proxy mappings** in `config/role_mappings.csv` | O*NET `15-2051.01` is a detailed extension of BLS `15-2051`, not an independent six-digit BLS occupation. AI product managers → IT managers is especially approximate. |
 | Adzuna predicted-salary exclusion | Headcount source-pay evidence, currency/period/range checks | Headcount has no equivalent `salary_is_predicted` field in these files. Do not copy Adzuna's flag or infer missing salary means nondisclosure. Main pay comparisons use unambiguous, annual USD source ranges. |
-| Scheduled pulls and final analytics | Manual, resumable snapshot acquisition and initial SQL previews | Scheduling, final sensitivity analysis and conclusions are deferred. This does not change the overarching context/problem. |
+| Scheduled pulls and final analytics | Manual, resumable snapshot acquisition | Milestone 3 adds reproducible analysis and sensitivity comparisons using the existing snapshot. |
 
 ## Sources and storage
 
@@ -36,7 +55,7 @@ Start with the [executed notebook](notebooks/Milestone2_Data_Walkthrough.ipynb) 
 
 PostgreSQL suits typed tabular government data and SQL joins. Headcount's variable nested arrays, original field states and source-specific objects suit document storage. Flattened relational tables support analysis without repeatedly traversing those arrays. Original ZIPs, extracted files, checkpoint and API response wrappers are preserved independently of processed tables.
 
-## Run the existing acquisition through cleaning
+## Rebuild acquisition files and ingestion when needed
 
 Use Python 3.11+ and a virtual environment. In this Windows workspace the runnable interpreter is `.venv\Scripts\python.exe`; the bare `python` command may resolve to the Windows Store alias.
 
@@ -46,6 +65,13 @@ Use Python 3.11+ and a virtual environment. In this Windows workspace the runnab
 # Never overwrite an existing .env or commit credentials.
 .\.venv\Scripts\python.exe scripts/download_sources.py
 .\.venv\Scripts\python.exe scripts/ingest_reference.py
+```
+
+`download_sources.py` retrieves and verifies government archives. The Headcount snapshot comes from `collect_headcount_state_safe.py`; use the saved files under `data/raw/headcount_10states/` for reproduction. Our collection used ten states, nine title searches, pages of 25 and caps documented in the manifest. [Acquisition guide](docs/DATA_COLLECTION_AND_CLEANING_GUIDE.md#2-why-these-sources-and-how-collection-was-performed)
+
+## Clean, transform and check the ingested data
+
+```powershell
 .\.venv\Scripts\python.exe scripts/transform_headcount.py
 .\.venv\Scripts\python.exe scripts/ingest_headcount_mongo.py
 .\.venv\Scripts\python.exe scripts/audit_data.py
@@ -55,7 +81,7 @@ Use Python 3.11+ and a virtual environment. In this Windows workspace the runnab
 
 `DATABASE_URL` is needed for PostgreSQL processing; `MONGODB_URI`/`MONGODB_DB` are needed for MongoDB processing and the complete live notebook. `HEADCOUNT_API_KEY` is needed only for new acquisition. The existing PostgreSQL file-based path remains independently runnable. The downloader verifies existing extracted files against the retained ZIP and refuses to overwrite different files. BLS may block automated downloads; use the official page and preserve the resulting archive.
 
-For the walkthrough, install `requirements-notebook.txt`, select the `.venv` kernel and open the executed notebook. `python scripts/build_walkthrough.py` reruns its read-only database previews and exports notebook outputs, HTML and report/video PNG/SVG diagrams. Ordinary Run All does not rebuild database tables or collections. Existing SQL files remain the production implementation; no separate SQL-editor execution is needed for the walkthrough.
+To regenerate the Milestone 2 cleaning notebook, install `requirements-notebook.txt` and run `.\.venv\Scripts\python.exe scripts/build_walkthrough.py` from the repository root. The [data dictionary](docs/DATA_DICTIONARY.md) describes raw, staging and clean tables. [The Milestone 2 audit](docs/MILESTONE2_DATA_AUDIT.md) records the source and cleaning checks.
 
 `ingest_reference.py` reconciles existing rows with every source cell before registering legacy loads, appends missing files and records checksums in `audit.source_files`. It never replaces raw tables. All BLS rows, occupation groups, missing/suppressed symbols and source columns remain in raw storage. `source_file` uses the existing repository path convention, and filenames/releases are part of provenance.
 
@@ -80,4 +106,4 @@ The current sample is nontrivial for Milestone 2; another API pull is not requir
 
 `collect_headcount_state_safe.py` is the adopted collector. `collect_headcount_capped.py` is the earlier national-title collector and is not the source of this ten-state snapshot. `scripts/ingest_adzuna.py` and `scripts/transform_postings.py` are retained as archived implementations; direct execution now stops with migration guidance. `config/metro_crosswalk.csv` is a legacy empty Adzuna file; Headcount's explicit metro codes replace that manual mapping step.
 
-Share database access and a cloud copy of original source folders with teammates, using credentials outside Git. `data/` and `.env` are ignored. `reports/raw_file_manifest.json` is the checksum inventory used to verify preservation; keep it with the source backup and register new acquisition inventories deliberately. Quality report CSVs/JSON contain actual aggregate results and provenance, not credentials. Do not claim the entire Milestone 2 submission is finished until the team has completed shared raw storage, the PDF and the video.
+Share original source folders using the team's existing storage. `data/` and `.env` are ignored by Git. Keep `reports/raw_file_manifest.json` with the backup to verify file integrity. [MongoDB access handoff](docs/MONGODB_HANDOFF.md)

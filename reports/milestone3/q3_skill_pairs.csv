@@ -1,0 +1,339 @@
+role,skill_a,skill_b,ads_with_both,ads_with_either,jaccard_similarity
+ai product manager,generative ai,llm,28,73,0.3835616438356164
+ai product manager,llm,rag,21,59,0.3559322033898305
+ai research scientist,python,pytorch,53,79,0.6708860759493671
+ai research scientist,llm,pytorch,48,84,0.5714285714285714
+ai research scientist,llm,python,40,86,0.46511627906976744
+ai research scientist,pytorch,tensorflow,20,69,0.2898550724637681
+data / bi analyst,python,sql,334,571,0.5849387040280211
+data / bi analyst,power bi,sql,292,595,0.4907563025210084
+data / bi analyst,power bi,tableau,208,424,0.49056603773584906
+data / bi analyst,sql,tableau,248,573,0.4328097731239092
+data / bi analyst,aws,spark,37,98,0.37755102040816324
+data / bi analyst,python,tableau,178,472,0.3771186440677966
+data / bi analyst,power bi,python,193,523,0.3690248565965583
+data / bi analyst,azure,databricks,24,111,0.21621621621621623
+data / bi analyst,aws,snowflake,31,151,0.2052980132450331
+data / bi analyst,snowflake,sql,104,543,0.19152854511970535
+data / bi analyst,python,snowflake,74,402,0.18407960199004975
+data / bi analyst,aws,python,65,375,0.17333333333333334
+data / bi analyst,python,spark,62,367,0.16893732970027248
+data / bi analyst,snowflake,tableau,55,337,0.1632047477744807
+data / bi analyst,databricks,python,61,381,0.16010498687664043
+data / bi analyst,databricks,snowflake,25,159,0.15723270440251572
+data / bi analyst,power bi,snowflake,56,402,0.13930348258706468
+data / bi analyst,aws,sql,72,539,0.13358070500927643
+data / bi analyst,databricks,sql,70,543,0.1289134438305709
+data / bi analyst,databricks,power bi,48,376,0.1276595744680851
+data / bi analyst,databricks,tableau,39,319,0.12225705329153605
+data / bi analyst,azure,python,44,383,0.11488250652741515
+data / bi analyst,azure,power bi,38,371,0.10242587601078167
+data / bi analyst,spark,sql,53,547,0.09689213893967093
+data / bi analyst,azure,sql,51,547,0.09323583180987204
+data / bi analyst,aws,tableau,23,333,0.06906906906906907
+data / bi analyst,llm,python,25,371,0.0673854447439353
+data / bi analyst,azure,tableau,20,323,0.06191950464396285
+data / bi analyst,generative ai,power bi,20,356,0.056179775280898875
+data / bi analyst,aws,power bi,22,400,0.055
+data / bi analyst,llm,sql,28,539,0.05194805194805195
+data / bi analyst,generative ai,sql,25,540,0.046296296296296294
+data / bi analyst,gcp,sql,20,542,0.03690036900369004
+data engineer,python,sql,321,415,0.7734939759036145
+data engineer,aws,python,230,393,0.5852417302798982
+data engineer,azure,databricks,128,240,0.5333333333333333
+data engineer,aws,sql,214,409,0.5232273838630807
+data engineer,databricks,spark,139,275,0.5054545454545455
+data engineer,python,spark,199,395,0.5037974683544304
+data engineer,apache airflow,snowflake,118,235,0.502127659574468
+data engineer,power bi,tableau,36,73,0.4931506849315068
+data engineer,spark,sql,193,401,0.48129675810473815
+data engineer,azure,gcp,105,220,0.4772727272727273
+data engineer,aws,spark,155,326,0.4754601226993865
+data engineer,apache airflow,aws,139,294,0.47278911564625853
+data engineer,aws,snowflake,133,297,0.4478114478114478
+data engineer,apache airflow,gcp,99,224,0.4419642857142857
+data engineer,docker,kubernetes,26,59,0.4406779661016949
+data engineer,apache airflow,python,166,380,0.4368421052631579
+data engineer,databricks,sql,168,388,0.4329896907216495
+data engineer,aws,azure,129,306,0.4215686274509804
+data engineer,azure,sql,162,386,0.41968911917098445
+data engineer,aws,databricks,130,313,0.41533546325878595
+data engineer,apache airflow,sql,160,386,0.41450777202072536
+data engineer,aws,gcp,117,283,0.4134275618374558
+data engineer,azure,spark,118,288,0.4097222222222222
+data engineer,databricks,python,160,396,0.40404040404040403
+data engineer,python,snowflake,156,387,0.40310077519379844
+data engineer,snowflake,sql,156,387,0.40310077519379844
+data engineer,apache airflow,spark,116,288,0.4027777777777778
+data engineer,databricks,snowflake,104,259,0.4015444015444015
+data engineer,azure,python,156,392,0.3979591836734694
+data engineer,azure,snowflake,99,256,0.38671875
+data engineer,apache airflow,databricks,98,268,0.3656716417910448
+data engineer,gcp,spark,99,272,0.3639705882352941
+data engineer,databricks,gcp,86,247,0.3481781376518219
+data engineer,gcp,sql,131,382,0.34293193717277487
+data engineer,apache airflow,azure,91,267,0.3408239700374532
+data engineer,gcp,python,130,383,0.3394255874673629
+data engineer,snowflake,spark,98,303,0.3234323432343234
+data engineer,gcp,snowflake,73,247,0.29554655870445345
+data engineer,kafka,spark,65,258,0.25193798449612403
+data engineer,apache airflow,kafka,54,221,0.24434389140271492
+data engineer,aws,kafka,68,284,0.23943661971830985
+data engineer,generative ai,llm,20,84,0.23809523809523808
+data engineer,kafka,python,84,381,0.2204724409448819
+data engineer,kafka,sql,83,382,0.21727748691099477
+data engineer,gcp,kafka,42,200,0.21
+data engineer,kafka,kubernetes,24,120,0.2
+data engineer,kafka,llm,23,132,0.17424242424242425
+data engineer,kafka,snowflake,38,234,0.1623931623931624
+data engineer,azure,kafka,37,240,0.15416666666666667
+data engineer,databricks,kafka,37,248,0.14919354838709678
+data engineer,aws,llm,40,273,0.14652014652014653
+data engineer,azure,power bi,30,205,0.14634146341463414
+data engineer,llm,python,54,372,0.14516129032258066
+data engineer,power bi,sql,52,371,0.14016172506738545
+data engineer,gcp,kubernetes,23,169,0.13609467455621302
+data engineer,aws,kubernetes,36,266,0.13533834586466165
+data engineer,sql,tableau,50,372,0.13440860215053763
+data engineer,python,tableau,47,375,0.12533333333333332
+data engineer,kubernetes,python,46,369,0.12466124661246612
+data engineer,aws,tableau,34,275,0.12363636363636364
+data engineer,snowflake,tableau,25,204,0.12254901960784313
+data engineer,power bi,python,46,377,0.1220159151193634
+data engineer,llm,sql,46,380,0.12105263157894737
+data engineer,apache airflow,llm,24,212,0.11320754716981132
+data engineer,llm,spark,28,256,0.109375
+data engineer,apache airflow,kubernetes,22,203,0.10837438423645321
+data engineer,aws,generative ai,29,272,0.10661764705882353
+data engineer,aws,docker,28,265,0.10566037735849057
+data engineer,apache airflow,tableau,22,210,0.10476190476190476
+data engineer,kubernetes,sql,39,376,0.10372340425531915
+data engineer,generative ai,spark,25,247,0.10121457489878542
+data engineer,generative ai,python,38,376,0.10106382978723404
+data engineer,docker,spark,24,240,0.1
+data engineer,llm,snowflake,21,212,0.09905660377358491
+data engineer,docker,python,35,371,0.09433962264150944
+data engineer,databricks,generative ai,20,214,0.09345794392523364
+data engineer,databricks,power bi,20,223,0.08968609865470852
+data engineer,aws,power bi,25,285,0.08771929824561403
+data engineer,kubernetes,spark,22,251,0.08764940239043825
+data engineer,generative ai,sql,33,381,0.08661417322834646
+data engineer,docker,sql,30,376,0.0797872340425532
+data engineer,mlops,python,20,368,0.05434782608695652
+data scientist,python,sql,434,597,0.7269681742043551
+data scientist,pytorch,tensorflow,73,136,0.5367647058823529
+data scientist,power bi,tableau,61,131,0.46564885496183206
+data scientist,generative ai,llm,114,248,0.4596774193548387
+data scientist,generative ai,rag,79,178,0.4438202247191011
+data scientist,llm,rag,82,213,0.38497652582159625
+data scientist,azure,gcp,44,127,0.3464566929133858
+data scientist,python,spark,197,582,0.3384879725085911
+data scientist,aws,spark,95,290,0.3275862068965517
+data scientist,aws,python,184,584,0.3150684931506849
+data scientist,llm,python,187,594,0.3148148148148148
+data scientist,langchain,rag,31,100,0.31
+data scientist,aws,gcp,62,204,0.30392156862745096
+data scientist,llm,pytorch,73,242,0.30165289256198347
+data scientist,spark,sql,147,501,0.2934131736526946
+data scientist,aws,sql,137,500,0.274
+data scientist,aws,azure,60,219,0.273972602739726
+data scientist,llm,sql,138,512,0.26953125
+data scientist,aws,llm,82,305,0.26885245901639343
+data scientist,generative ai,python,153,590,0.2593220338983051
+data scientist,azure,databricks,38,156,0.24358974358974358
+data scientist,pytorch,rag,41,169,0.24260355029585798
+data scientist,spark,tensorflow,54,238,0.226890756302521
+data scientist,generative ai,pytorch,51,226,0.22566371681415928
+data scientist,sql,tableau,104,463,0.22462203023758098
+data scientist,aws,generative ai,64,285,0.22456140350877193
+data scientist,generative ai,sql,105,507,0.20710059171597633
+data scientist,llm,tensorflow,50,244,0.20491803278688525
+data scientist,langchain,pytorch,25,126,0.1984126984126984
+data scientist,rag,tensorflow,31,158,0.1962025316455696
+data scientist,aws,pytorch,49,253,0.19367588932806323
+data scientist,python,pytorch,112,584,0.1917808219178082
+data scientist,python,tableau,112,586,0.19112627986348124
+data scientist,databricks,spark,47,253,0.1857707509881423
+data scientist,databricks,generative ai,41,223,0.18385650224215247
+data scientist,gcp,rag,27,147,0.1836734693877551
+data scientist,aws,databricks,44,245,0.17959183673469387
+data scientist,azure,rag,28,159,0.1761006289308176
+data scientist,generative ai,tensorflow,38,218,0.1743119266055046
+data scientist,gcp,llm,41,238,0.1722689075630252
+data scientist,generative ai,langchain,29,169,0.17159763313609466
+data scientist,mlops,rag,24,141,0.1702127659574468
+data scientist,databricks,snowflake,24,144,0.16666666666666666
+data scientist,azure,generative ai,36,218,0.1651376146788991
+data scientist,gcp,spark,39,238,0.1638655462184874
+data scientist,llm,mlops,38,232,0.16379310344827586
+data scientist,databricks,python,96,587,0.1635434412265758
+data scientist,azure,llm,41,251,0.16334661354581673
+data scientist,mlops,tensorflow,23,141,0.16312056737588654
+data scientist,langchain,llm,33,203,0.1625615763546798
+data scientist,aws,rag,39,243,0.16049382716049382
+data scientist,docker,pytorch,21,131,0.16030534351145037
+data scientist,azure,spark,40,250,0.16
+data scientist,python,tensorflow,93,582,0.15979381443298968
+data scientist,databricks,tableau,30,189,0.15873015873015872
+data scientist,databricks,power bi,24,153,0.1568627450980392
+data scientist,mlops,pytorch,25,160,0.15625
+data scientist,databricks,sql,74,478,0.15481171548117154
+data scientist,generative ai,mlops,31,201,0.15422885572139303
+data scientist,llm,spark,53,345,0.1536231884057971
+data scientist,azure,python,89,584,0.1523972602739726
+data scientist,python,rag,89,587,0.151618398637138
+data scientist,pytorch,spark,41,272,0.15073529411764705
+data scientist,databricks,llm,39,263,0.1482889733840304
+data scientist,generative ai,spark,46,314,0.1464968152866242
+data scientist,databricks,rag,25,172,0.14534883720930233
+data scientist,aws,mlops,32,225,0.14222222222222222
+data scientist,gcp,pytorch,24,170,0.1411764705882353
+data scientist,databricks,mlops,21,151,0.1390728476821192
+data scientist,aws,tableau,37,267,0.13857677902621723
+data scientist,power bi,sql,63,462,0.13636363636363635
+data scientist,azure,sql,65,477,0.13626834381551362
+data scientist,gcp,generative ai,28,213,0.13145539906103287
+data scientist,gcp,tensorflow,20,153,0.13071895424836602
+data scientist,pytorch,sql,65,500,0.13
+data scientist,gcp,python,75,585,0.1282051282051282
+data scientist,snowflake,sql,58,458,0.12663755458515283
+data scientist,databricks,pytorch,24,193,0.12435233160621761
+data scientist,snowflake,tableau,20,163,0.12269938650306748
+data scientist,mlops,spark,28,240,0.11666666666666667
+data scientist,mlops,python,68,583,0.11663807890222985
+data scientist,aws,tensorflow,29,252,0.11507936507936507
+data scientist,generative ai,snowflake,23,205,0.11219512195121951
+data scientist,power bi,python,66,590,0.11186440677966102
+data scientist,python,snowflake,65,582,0.11168384879725086
+data scientist,mlops,sql,52,468,0.1111111111111111
+data scientist,tableau,tensorflow,21,190,0.11052631578947368
+data scientist,sql,tensorflow,54,490,0.11020408163265306
+data scientist,rag,spark,29,264,0.10984848484848485
+data scientist,aws,snowflake,25,228,0.10964912280701754
+data scientist,gcp,sql,52,477,0.1090146750524109
+data scientist,azure,pytorch,20,187,0.10695187165775401
+data scientist,spark,tableau,30,285,0.10526315789473684
+data scientist,docker,llm,22,215,0.10232558139534884
+data scientist,rag,sql,49,496,0.09879032258064516
+data scientist,aws,docker,20,204,0.09803921568627451
+data scientist,llm,snowflake,22,244,0.09016393442622951
+data scientist,llm,tableau,26,291,0.08934707903780069
+data scientist,power bi,spark,22,251,0.08764940239043825
+data scientist,apache airflow,sql,28,453,0.06181015452538632
+data scientist,docker,python,35,583,0.060034305317324184
+data scientist,langchain,python,34,583,0.058319039451114926
+data scientist,apache airflow,python,30,582,0.05154639175257732
+ml / ai engineer,azure,gcp,179,268,0.667910447761194
+ml / ai engineer,aws,gcp,177,289,0.6124567474048442
+ml / ai engineer,aws,azure,195,322,0.6055900621118012
+ml / ai engineer,llm,python,349,594,0.5875420875420876
+ml / ai engineer,pytorch,tensorflow,148,279,0.5304659498207885
+ml / ai engineer,aws,python,250,541,0.46210720887245843
+ml / ai engineer,python,pytorch,246,552,0.44565217391304346
+ml / ai engineer,llm,rag,195,438,0.4452054794520548
+ml / ai engineer,docker,kubernetes,83,187,0.44385026737967914
+ml / ai engineer,azure,python,235,537,0.4376163873370577
+ml / ai engineer,aws,pytorch,154,389,0.39588688946015427
+ml / ai engineer,gcp,pytorch,132,341,0.3870967741935484
+ml / ai engineer,azure,pytorch,141,383,0.3681462140992167
+ml / ai engineer,azure,llm,180,489,0.36809815950920244
+ml / ai engineer,generative ai,llm,168,457,0.3676148796498906
+ml / ai engineer,aws,llm,184,504,0.36507936507936506
+ml / ai engineer,generative ai,rag,111,307,0.36156351791530944
+ml / ai engineer,gcp,python,187,534,0.350187265917603
+ml / ai engineer,python,rag,187,549,0.3406193078324226
+ml / ai engineer,spark,tensorflow,64,194,0.32989690721649484
+ml / ai engineer,generative ai,python,180,548,0.3284671532846715
+ml / ai engineer,azure,generative ai,109,345,0.3159420289855073
+ml / ai engineer,aws,kubernetes,104,331,0.31419939577039274
+ml / ai engineer,langchain,rag,69,224,0.3080357142857143
+ml / ai engineer,kubernetes,python,161,529,0.30434782608695654
+ml / ai engineer,azure,rag,106,356,0.29775280898876405
+ml / ai engineer,azure,kubernetes,94,322,0.2919254658385093
+ml / ai engineer,kubernetes,spark,61,212,0.28773584905660377
+ml / ai engineer,llm,pytorch,153,542,0.2822878228782288
+ml / ai engineer,gcp,llm,135,483,0.2795031055900621
+ml / ai engineer,gcp,kubernetes,78,287,0.27177700348432055
+ml / ai engineer,aws,generative ai,98,375,0.2613333333333333
+ml / ai engineer,python,tensorflow,135,540,0.25
+ml / ai engineer,gcp,tensorflow,69,281,0.24555160142348753
+ml / ai engineer,aws,rag,94,387,0.24289405684754523
+ml / ai engineer,kubernetes,tensorflow,62,257,0.24124513618677043
+ml / ai engineer,aws,tensorflow,80,340,0.23529411764705882
+ml / ai engineer,gcp,spark,57,247,0.23076923076923078
+ml / ai engineer,pytorch,spark,71,310,0.22903225806451613
+ml / ai engineer,gcp,generative ai,75,328,0.22865853658536586
+ml / ai engineer,azure,tensorflow,73,328,0.2225609756097561
+ml / ai engineer,aws,spark,68,306,0.2222222222222222
+ml / ai engineer,docker,rag,56,260,0.2153846153846154
+ml / ai engineer,docker,mlops,38,179,0.2122905027932961
+ml / ai engineer,apache airflow,docker,25,118,0.211864406779661
+ml / ai engineer,kubernetes,pytorch,77,365,0.21095890410958903
+ml / ai engineer,kubernetes,rag,66,314,0.21019108280254778
+ml / ai engineer,aws,mlops,66,316,0.2088607594936709
+ml / ai engineer,aws,docker,64,307,0.20846905537459284
+ml / ai engineer,generative ai,langchain,49,236,0.2076271186440678
+ml / ai engineer,azure,spark,60,295,0.2033898305084746
+ml / ai engineer,azure,mlops,59,304,0.19407894736842105
+ml / ai engineer,python,spark,101,528,0.19128787878787878
+ml / ai engineer,mlops,python,102,535,0.19065420560747665
+ml / ai engineer,llm,mlops,85,449,0.18930957683741648
+ml / ai engineer,mlops,rag,52,275,0.1890909090909091
+ml / ai engineer,kubernetes,llm,93,494,0.1882591093117409
+ml / ai engineer,generative ai,pytorch,76,404,0.18811881188118812
+ml / ai engineer,gcp,rag,65,346,0.18786127167630057
+ml / ai engineer,python,sql,98,526,0.18631178707224336
+ml / ai engineer,docker,python,98,528,0.1856060606060606
+ml / ai engineer,generative ai,mlops,49,270,0.1814814814814815
+ml / ai engineer,rag,sql,48,266,0.18045112781954886
+ml / ai engineer,docker,sql,30,174,0.1724137931034483
+ml / ai engineer,databricks,spark,22,129,0.17054263565891473
+ml / ai engineer,docker,llm,76,447,0.17002237136465326
+ml / ai engineer,azure,docker,51,301,0.16943521594684385
+ml / ai engineer,langchain,llm,72,428,0.16822429906542055
+ml / ai engineer,apache airflow,spark,21,125,0.168
+ml / ai engineer,azure,sql,50,300,0.16666666666666666
+ml / ai engineer,docker,generative ai,44,264,0.16666666666666666
+ml / ai engineer,docker,langchain,26,157,0.16560509554140126
+ml / ai engineer,kubernetes,langchain,35,212,0.1650943396226415
+ml / ai engineer,gcp,mlops,42,270,0.15555555555555556
+ml / ai engineer,mlops,tensorflow,35,231,0.15151515151515152
+ml / ai engineer,generative ai,kubernetes,48,324,0.14814814814814814
+ml / ai engineer,kubernetes,mlops,36,245,0.1469387755102041
+ml / ai engineer,azure,langchain,42,287,0.14634146341463414
+ml / ai engineer,mlops,pytorch,49,340,0.14411764705882352
+ml / ai engineer,mlops,sql,27,188,0.14361702127659576
+ml / ai engineer,llm,sql,65,456,0.1425438596491228
+ml / ai engineer,langchain,python,74,529,0.13988657844990549
+ml / ai engineer,aws,sql,45,324,0.1388888888888889
+ml / ai engineer,apache airflow,kubernetes,25,182,0.13736263736263737
+ml / ai engineer,gcp,sql,36,263,0.13688212927756654
+ml / ai engineer,docker,gcp,36,265,0.13584905660377358
+ml / ai engineer,spark,sql,24,183,0.13114754098360656
+ml / ai engineer,aws,langchain,40,308,0.12987012987012986
+ml / ai engineer,generative ai,tensorflow,41,316,0.12974683544303797
+ml / ai engineer,generative ai,sql,33,273,0.12087912087912088
+ml / ai engineer,mlops,spark,22,198,0.1111111111111111
+ml / ai engineer,generative ai,spark,31,280,0.11071428571428571
+ml / ai engineer,docker,pytorch,37,341,0.10850439882697947
+ml / ai engineer,apache airflow,aws,30,278,0.1079136690647482
+ml / ai engineer,kubernetes,sql,26,242,0.10743801652892562
+ml / ai engineer,llm,tensorflow,54,518,0.10424710424710425
+ml / ai engineer,gcp,langchain,26,252,0.10317460317460317
+ml / ai engineer,databricks,rag,24,234,0.10256410256410256
+ml / ai engineer,rag,spark,29,290,0.1
+ml / ai engineer,sql,tensorflow,23,230,0.1
+ml / ai engineer,docker,tensorflow,23,232,0.09913793103448276
+ml / ai engineer,azure,databricks,26,268,0.09701492537313433
+ml / ai engineer,llm,spark,43,483,0.08902691511387163
+ml / ai engineer,databricks,generative ai,20,230,0.08695652173913043
+ml / ai engineer,pytorch,sql,30,346,0.08670520231213873
+ml / ai engineer,pytorch,rag,38,450,0.08444444444444445
+ml / ai engineer,apache airflow,python,40,523,0.07648183556405354
+ml / ai engineer,aws,databricks,22,291,0.07560137457044673
+ml / ai engineer,databricks,python,39,529,0.07372400756143667
+ml / ai engineer,databricks,llm,31,434,0.07142857142857142
+ml / ai engineer,apache airflow,pytorch,20,295,0.06779661016949153
+ml / ai engineer,apache airflow,llm,29,431,0.06728538283062645
+ml / ai engineer,llm,snowflake,22,424,0.05188679245283019
+ml / ai engineer,python,snowflake,25,524,0.04770992366412214

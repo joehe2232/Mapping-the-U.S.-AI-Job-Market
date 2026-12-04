@@ -1,0 +1,127 @@
+role,onet_soc,onet_occupation,occupation_mapping,skill,onet_matching_examples,ads_in_role,ads_with_known_description,ads_mentioning,described_ads_mentioning,mention_pct,mention_pct_described_ads,onet_alias_match
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,llm,0,110,110,59,59,53.63636363636363,53.63636363636363,False
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,generative ai,0,110,110,42,42,38.18181818181818,38.18181818181818,False
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,rag,0,110,110,21,21,19.09090909090909,19.09090909090909,False
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,sql,4,110,110,17,17,15.454545454545455,15.454545454545455,True
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,python,1,110,110,12,12,10.909090909090908,10.909090909090908,True
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,power bi,0,110,110,9,9,8.181818181818182,8.181818181818182,False
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,aws,1,110,110,8,8,7.2727272727272725,7.2727272727272725,True
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,azure,1,110,110,8,8,7.2727272727272725,7.2727272727272725,True
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,databricks,0,110,110,8,8,7.2727272727272725,7.2727272727272725,False
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,tableau,1,110,110,7,7,6.363636363636363,6.363636363636363,True
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,spark,0,110,110,6,6,5.454545454545454,5.454545454545454,False
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,snowflake,0,110,110,5,5,4.545454545454546,4.545454545454546,False
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,gcp,0,110,110,4,4,3.6363636363636362,3.6363636363636362,False
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,mlops,0,110,110,4,4,3.6363636363636362,3.6363636363636362,False
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,langchain,0,110,110,2,2,1.8181818181818181,1.8181818181818181,False
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,apache airflow,0,110,110,1,1,0.9090909090909091,0.9090909090909091,False
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,docker,0,110,110,0,0,0.0,0.0,False
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,kafka,0,110,110,0,0,0.0,0.0,False
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,kubernetes,0,110,110,0,0,0.0,0.0,False
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,pytorch,0,110,110,0,0,0.0,0.0,False
+ai product manager,11-3021.00,Computer and Information Systems Managers,proxy,tensorflow,0,110,110,0,0,0.0,0.0,False
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,pytorch,1,101,100,69,69,68.31683168316832,69.0,True
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,llm,0,101,100,63,63,62.37623762376238,63.0,False
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,python,1,101,100,63,63,62.37623762376238,63.0,True
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,tensorflow,1,101,100,20,20,19.801980198019802,20.0,True
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,generative ai,0,101,100,17,17,16.831683168316832,17.0,False
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,aws,3,101,100,7,7,6.930693069306931,7.0,True
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,gcp,0,101,100,7,7,6.930693069306931,7.0,False
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,docker,1,101,100,6,6,5.9405940594059405,6.0,True
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,kubernetes,1,101,100,6,6,5.9405940594059405,6.0,True
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,azure,1,101,100,5,5,4.9504950495049505,5.0,True
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,mlops,0,101,100,4,4,3.9603960396039604,4.0,False
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,rag,0,101,100,3,3,2.9702970297029703,3.0,False
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,sql,3,101,100,3,3,2.9702970297029703,3.0,True
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,langchain,1,101,100,2,2,1.9801980198019802,2.0,True
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,spark,1,101,100,2,2,1.9801980198019802,2.0,True
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,databricks,0,101,100,1,1,0.9900990099009901,1.0,False
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,apache airflow,1,101,100,0,0,0.0,0.0,True
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,kafka,1,101,100,0,0,0.0,0.0,True
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,power bi,1,101,100,0,0,0.0,0.0,True
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,snowflake,1,101,100,0,0,0.0,0.0,True
+ai research scientist,15-1221.00,Computer and Information Research Scientists,proxy,tableau,1,101,100,0,0,0.0,0.0,True
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,sql,7,803,800,538,538,66.99875466998755,67.25,True
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,python,1,803,800,367,367,45.70361145703612,45.875,True
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,power bi,1,803,800,349,349,43.46201743462017,43.625,True
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,tableau,1,803,800,283,283,35.24283935242839,35.375,True
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,snowflake,1,803,800,109,109,13.57409713574097,13.625,True
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,databricks,0,803,800,75,75,9.339975093399751,9.375,False
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,aws,1,803,800,73,73,9.090909090909092,9.125,True
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,spark,1,803,800,62,62,7.7210460772104605,7.75,True
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,azure,1,803,800,60,60,7.4719800747198,7.5,True
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,llm,0,803,800,29,29,3.61145703611457,3.625,False
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,generative ai,0,803,800,27,27,3.3623910336239105,3.375,False
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,gcp,0,803,800,24,24,2.9887920298879203,3.0,False
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,tensorflow,0,803,800,8,8,0.9962640099626401,1.0,False
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,apache airflow,0,803,800,5,5,0.6226650062266501,0.625,False
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,rag,0,803,800,5,5,0.6226650062266501,0.625,False
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,docker,0,803,800,2,2,0.24906600249066002,0.25,False
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,kafka,1,803,800,1,1,0.12453300124533001,0.125,True
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,mlops,0,803,800,1,1,0.12453300124533001,0.125,False
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,pytorch,0,803,800,1,1,0.12453300124533001,0.125,False
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,kubernetes,0,803,800,0,0,0.0,0.0,False
+data / bi analyst,15-2051.01,Business Intelligence Analysts,proxy,langchain,0,803,800,0,0,0.0,0.0,False
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,python,1,466,465,368,368,78.96995708154506,79.13978494623656,True
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,sql,7,466,465,368,368,78.96995708154506,79.13978494623656,True
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,aws,1,466,465,255,255,54.72103004291846,54.83870967741935,True
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,spark,1,466,465,226,226,48.497854077253216,48.60215053763441,True
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,databricks,0,466,465,188,188,40.34334763948498,40.43010752688172,False
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,azure,1,466,465,180,180,38.62660944206009,38.70967741935484,True
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,apache airflow,0,466,465,178,178,38.197424892703864,38.27956989247312,False
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,snowflake,0,466,465,175,175,37.55364806866953,37.634408602150536,False
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,gcp,0,466,465,145,145,31.11587982832618,31.182795698924732,False
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,kafka,1,466,465,97,97,20.815450643776824,20.86021505376344,True
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,llm,0,466,465,58,58,12.446351931330472,12.473118279569892,False
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,power bi,1,466,465,55,55,11.802575107296137,11.827956989247312,True
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,tableau,1,466,465,54,54,11.587982832618026,11.612903225806452,True
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,kubernetes,0,466,465,47,47,10.085836909871245,10.10752688172043,False
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,generative ai,0,466,465,46,46,9.871244635193133,9.89247311827957,False
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,docker,0,466,465,38,38,8.15450643776824,8.172043010752688,False
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,mlops,0,466,465,20,20,4.291845493562231,4.301075268817204,False
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,rag,0,466,465,19,19,4.07725321888412,4.086021505376344,False
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,langchain,0,466,465,6,6,1.2875536480686696,1.2903225806451613,False
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,pytorch,0,466,465,6,6,1.2875536480686696,1.2903225806451613,False
+data engineer,15-1243.01,Data Warehousing Specialists,proxy,tensorflow,0,466,465,4,4,0.8583690987124464,0.8602150537634409,False
+data scientist,15-2051.00,Data Scientists,direct,python,1,669,668,581,581,86.84603886397609,86.97604790419162,True
+data scientist,15-2051.00,Data Scientists,direct,sql,2,669,668,450,450,67.26457399103138,67.36526946107784,True
+data scientist,15-2051.00,Data Scientists,direct,llm,0,669,668,200,200,29.895366218236173,29.940119760479043,False
+data scientist,15-2051.00,Data Scientists,direct,spark,2,669,668,198,198,29.59641255605381,29.64071856287425,True
+data scientist,15-2051.00,Data Scientists,direct,aws,2,669,668,187,187,27.952167414050823,27.994011976047904,True
+data scientist,15-2051.00,Data Scientists,direct,generative ai,0,669,668,162,162,24.2152466367713,24.251497005988025,False
+data scientist,15-2051.00,Data Scientists,direct,tableau,1,669,668,117,117,17.48878923766816,17.51497005988024,True
+data scientist,15-2051.00,Data Scientists,direct,pytorch,1,669,668,115,115,17.189835575485798,17.21556886227545,True
+data scientist,15-2051.00,Data Scientists,direct,databricks,0,669,668,102,102,15.246636771300448,15.269461077844312,False
+data scientist,15-2051.00,Data Scientists,direct,rag,0,669,668,95,95,14.200298953662182,14.221556886227544,False
+data scientist,15-2051.00,Data Scientists,direct,tensorflow,1,669,668,94,94,14.050822122571002,14.071856287425149,True
+data scientist,15-2051.00,Data Scientists,direct,azure,1,669,668,92,92,13.75186846038864,13.77245508982036,True
+data scientist,15-2051.00,Data Scientists,direct,gcp,1,669,668,79,79,11.80866965620329,11.826347305389222,True
+data scientist,15-2051.00,Data Scientists,direct,power bi,1,669,668,75,75,11.210762331838565,11.22754491017964,True
+data scientist,15-2051.00,Data Scientists,direct,mlops,0,669,668,70,70,10.46337817638266,10.479041916167665,False
+data scientist,15-2051.00,Data Scientists,direct,snowflake,1,669,668,66,66,9.865470852017937,9.880239520958083,True
+data scientist,15-2051.00,Data Scientists,direct,docker,1,669,668,37,37,5.530642750373692,5.538922155688622,True
+data scientist,15-2051.00,Data Scientists,direct,langchain,0,669,668,36,36,5.381165919282512,5.389221556886228,False
+data scientist,15-2051.00,Data Scientists,direct,apache airflow,1,669,668,31,31,4.633781763826607,4.640718562874252,True
+data scientist,15-2051.00,Data Scientists,direct,kubernetes,1,669,668,19,19,2.8400597907324365,2.844311377245509,True
+data scientist,15-2051.00,Data Scientists,direct,kafka,1,669,668,5,5,0.7473841554559043,0.7485029940119761,True
+ml / ai engineer,15-2051.00,Data Scientists,proxy,python,1,666,658,523,523,78.52852852852853,79.48328267477204,True
+ml / ai engineer,15-2051.00,Data Scientists,proxy,llm,0,666,658,420,420,63.06306306306306,63.829787234042556,False
+ml / ai engineer,15-2051.00,Data Scientists,proxy,pytorch,1,666,658,275,275,41.291291291291294,41.79331306990881,True
+ml / ai engineer,15-2051.00,Data Scientists,proxy,aws,2,666,658,268,268,40.24024024024024,40.72948328267477,True
+ml / ai engineer,15-2051.00,Data Scientists,proxy,azure,1,666,658,249,249,37.387387387387385,37.8419452887538,True
+ml / ai engineer,15-2051.00,Data Scientists,proxy,rag,0,666,658,213,213,31.98198198198198,32.37082066869301,False
+ml / ai engineer,15-2051.00,Data Scientists,proxy,generative ai,0,666,658,205,205,30.78078078078078,31.15501519756839,False
+ml / ai engineer,15-2051.00,Data Scientists,proxy,gcp,1,666,658,198,198,29.72972972972973,30.091185410334347,True
+ml / ai engineer,15-2051.00,Data Scientists,proxy,kubernetes,1,666,658,167,167,25.075075075075077,25.379939209726444,True
+ml / ai engineer,15-2051.00,Data Scientists,proxy,tensorflow,1,666,658,152,152,22.822822822822822,23.10030395136778,True
+ml / ai engineer,15-2051.00,Data Scientists,proxy,mlops,0,666,658,114,114,17.117117117117118,17.325227963525837,False
+ml / ai engineer,15-2051.00,Data Scientists,proxy,spark,2,666,658,106,106,15.915915915915916,16.109422492401215,True
+ml / ai engineer,15-2051.00,Data Scientists,proxy,docker,1,666,658,103,103,15.465465465465465,15.653495440729483,True
+ml / ai engineer,15-2051.00,Data Scientists,proxy,sql,2,666,658,101,101,15.165165165165165,15.349544072948328,True
+ml / ai engineer,15-2051.00,Data Scientists,proxy,langchain,0,666,658,80,80,12.012012012012011,12.158054711246201,False
+ml / ai engineer,15-2051.00,Data Scientists,proxy,databricks,0,666,658,45,45,6.756756756756757,6.838905775075988,False
+ml / ai engineer,15-2051.00,Data Scientists,proxy,apache airflow,1,666,658,40,40,6.006006006006006,6.079027355623101,True
+ml / ai engineer,15-2051.00,Data Scientists,proxy,snowflake,1,666,658,26,26,3.903903903903904,3.951367781155015,True
+ml / ai engineer,15-2051.00,Data Scientists,proxy,kafka,1,666,658,19,19,2.8528528528528527,2.8875379939209727,True
+ml / ai engineer,15-2051.00,Data Scientists,proxy,power bi,1,666,658,7,7,1.0510510510510511,1.0638297872340425,True
+ml / ai engineer,15-2051.00,Data Scientists,proxy,tableau,1,666,658,6,6,0.9009009009009009,0.9118541033434651,True

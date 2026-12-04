@@ -1,0 +1,37 @@
+{
+  "release": {
+    "batch_id": "hc_c23c7bb86f43c8505bb8",
+    "source_and_cleaning_fingerprint": "c23c7bb86f43c8505bb80ab535106b9829d4a0d742022de770d90732787e5e29",
+    "headcount_pages": 251,
+    "headcount_occurrences": 5635,
+    "headcount_provider_ids": 3705,
+    "refreshed_at_utc": "2026-12-04 23:46:52.262705+00:00",
+    "bls_release": "May 2025",
+    "onet_release": "O*NET 31.0"
+  },
+  "checks": {
+    "metro_counts_equal_sampled_state_links": true,
+    "pay_coverage_counts_reconcile": true,
+    "pay_range_categories_partition_comparisons": true,
+    "skill_mentions_reconcile": true,
+    "skill_denominators_bound_mentions": true,
+    "state_evidence_partitions_scope": true,
+    "common_role_weights_normalized": true,
+    "observed_share_and_unknown_scenario_ordered": true
+  },
+  "display_floors": {
+    "metro_soc_ads": 15,
+    "pay_cell_ads": 20,
+    "state_role_ads": 10,
+    "skill_pair_ads": 20
+  },
+  "analysis_counts": {
+    "ad_groups": 2815,
+    "all_metro_links": 6748,
+    "sampled_state_metro_links": 4457,
+    "all_salary_comparisons": 1072,
+    "sampled_state_salary_comparisons": 785,
+    "sampled_state_ads_in_salary_comparisons": 692,
+    "ad_state_links": 4211
+  }
+}
