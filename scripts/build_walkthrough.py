@@ -47,7 +47,8 @@ def build():
     from ingest_headcount_mongo import mongo_database
     from mongo_pipeline import occurrence_stages, selection_stages, merge_stage
     from pipeline_common import database_engine
-    from demo_visuals import architecture, relational_schema, cleaning_counts
+    from demo_visuals import (architecture, relational_schema, cleaning_counts,
+                              cleaned_cohort, pay_range_quality, geography_coverage)
     pd.set_option('display.max_colwidth', 85)
     pd.set_option('display.max_columns', 15)
     plt.rcParams.update({'font.size':11, 'figure.dpi':110})
@@ -82,6 +83,8 @@ def build():
         {'system':'PostgreSQL','location':'ai_job_market.clean.* + serving.*','purpose':'Typed data, entity resolution and integration'},
     ]))
     display(architecture(FIGURES))
+    display(Markdown('Follow the original files to their processed tables to see how each database is used. '
+                     'PostgreSQL and MongoDB both process the saved Headcount pages. PostgreSQL also joins government references.'))
     plt.close('all')
     ''')
     md('''
@@ -218,6 +221,8 @@ def build():
     display(pd.DataFrame(locations))
     display(sql('SELECT metro_match_status,count(*) AS location_entries FROM clean.posting_locations GROUP BY 1 ORDER BY 1'))
     display(relational_schema(FIGURES))
+    display(Markdown('The table relationships show which joins can multiply rows. '
+                     'An ad can have several locations, listings and pay ranges, so each table has its own counting unit.'))
     plt.close('all')
     ''')
     md('''
@@ -278,6 +283,8 @@ def build():
     """))
     counts = mongo_qa['counts']
     display(cleaning_counts(FIGURES,counts['occurrences'],counts['clean_job_summaries'],counts['postgres_analysis_ad_groups']))
+    display(Markdown('The counts show the effect of the two duplicate checks. '
+                     'Query results resolve first to provider job IDs, then to groups supported by shared source links.'))
     plt.close('all')
     ''')
     md('''
@@ -286,9 +293,9 @@ def build():
     ''')
     code('''
     display(sql("""
-        SELECT entity_id,role,occupation_mapping,metro_name,salary_min,salary_max,
-               salary_midpoint,bls_annual_median_wage,salary_midpoint_minus_bls
-        FROM serving.salary_comparisons ORDER BY entity_id,bls_area LIMIT 6
+        SELECT ad_id,role,occupation_mapping,metro_name,advertised_min_usd,advertised_max_usd,
+               advertised_midpoint_usd,bls_annual_median_usd,midpoint_gap_usd
+        FROM analytics.ad_metro_pay ORDER BY ad_id,metro_code LIMIT 6
     """))
     display(sql("""
         SELECT role,skill,ads_mentioning_skill,ads_in_role,mention_fraction,
@@ -298,7 +305,88 @@ def build():
     """))
     ''')
     md('''
-    ## 12. Before/after summary and validation
+    ## 12. Cleaned data available for analysis
+
+    These figures quantify what remains usable after cleaning. Read the denominator in each panel before comparing percentages. The charts use the same PostgreSQL batch as the published Milestone 3 analyses.
+    ''')
+    code('''
+    # Read clean-layer and serving-layer counts from one database snapshot.
+    with engine.connect().execution_options(isolation_level='REPEATABLE READ') as conn:
+        conn.execute(text('SET TRANSACTION READ ONLY'))
+        batch_id = conn.execute(text('SELECT batch_id FROM audit.active_batch')).scalar_one()
+        if conn.execute(text('SELECT batch_id FROM analytics.release')).scalar_one() != batch_id:
+            raise ValueError('Publish the serving release for the active cleaned batch before rebuilding the figures.')
+        roles = pd.read_sql(text("""
+            SELECT a.role, count(*) AS ad_groups,
+                   count(*) FILTER (WHERE a.has_known_description) AS with_description,
+                   count(*) FILTER (WHERE EXISTS (
+                       SELECT 1 FROM analytics.ad_skill s WHERE (s.batch_id,s.ad_id) = (a.batch_id,a.ad_id)
+                   )) AS with_skill_mention,
+                   count(*) FILTER (WHERE EXISTS (
+                       SELECT 1 FROM analytics.ad_metro_pay p
+                       WHERE (p.batch_id,p.ad_id) = (a.batch_id,a.ad_id) AND p.has_sampled_state_location
+                   )) AS with_comparable_pay
+            FROM analytics.ad a GROUP BY a.role
+        """), conn)
+        pay_quality = pd.read_sql(text("""
+            SELECT salary_quality, count(*) AS entries
+            FROM clean.pay_ranges GROUP BY salary_quality
+        """), conn).set_index('salary_quality').entries
+        location_status = pd.read_sql(text("""
+            SELECT metro_match_status, count(*) AS entries
+            FROM clean.posting_locations GROUP BY metro_match_status
+        """), conn).set_index('metro_match_status').entries
+        ad_geography = pd.read_sql(text("""
+            WITH ad_counts AS (
+                SELECT a.ad_id, count(m.metro_code) AS all_metros,
+                       count(m.metro_code) FILTER (WHERE m.has_sampled_state_location) AS queried_state_metros
+                FROM analytics.ad a LEFT JOIN analytics.ad_metro m USING (batch_id,ad_id)
+                GROUP BY a.ad_id
+            ), counts_by_scope AS (
+                SELECT 'all_verified' AS scope, all_metros AS metros FROM ad_counts
+                UNION ALL
+                SELECT 'queried_state_only', queried_state_metros FROM ad_counts
+            )
+            SELECT CASE metros WHEN 0 THEN 'Zero' WHEN 1 THEN 'One' ELSE 'Multiple' END AS metro_bucket,
+                   count(*) FILTER (WHERE scope='all_verified') AS all_verified,
+                   count(*) FILTER (WHERE scope='queried_state_only') AS queried_state_only
+            FROM counts_by_scope GROUP BY metro_bucket
+        """), conn)
+    assert roles.ad_groups.sum() == counts['postgres_analysis_ad_groups']
+    assert pay_quality.sum() == counts['clean_pay_ranges']
+    assert ad_geography[['all_verified','queried_state_only']].sum().eq(roles.ad_groups.sum()).all()
+    ''')
+    code('''
+    display(cleaned_cohort(FIGURES, roles))
+    plt.close('all')
+    ad_total = roles.ad_groups.sum()
+    num_comparable = roles.with_comparable_pay.sum()
+    display(Markdown('Compare the evidence available for skills and pay in each role. '
+                     f'{num_comparable:,} of {ad_total:,} ad groups '
+                     f'({num_comparable/ad_total:.1%}) contribute to the sampled-state pay comparison. '
+                     'Descriptions and skill mentions cover substantially more ads in every role.'))
+    ''')
+    code('''
+    display(pay_range_quality(FIGURES, pay_quality))
+    plt.close('all')
+    eligible = pay_quality.get('annual_usd_valid',0)
+    excluded_by_period = pay_quality.get('nonannual_or_unknown_period',0)
+    display(Markdown('Plot the eligibility decisions to show where the annual pay rules narrow the data. '
+                     f'{eligible:,} of {pay_quality.sum():,} source entries pass the range rules. '
+                     f'A nonannual or unknown period accounts for {excluded_by_period:,} exclusions, the largest category. '
+                     'Later joins select which ad groups can enter the benchmark.'))
+    ''')
+    code('''
+    display(geography_coverage(FIGURES, location_status, ad_geography))
+    plt.close('all')
+    multiple = ad_geography.set_index('metro_bucket').loc['Multiple']
+    verified = location_status.get('verified_code',0)
+    display(Markdown('Compare location validation with the number of metros attached to each ad to explain overlapping totals. '
+                     f'{verified:,} of {location_status.sum():,} location entries have a verified metro. '
+                     f'{multiple.queried_state_only:,} ad groups still link to multiple metros after the queried-state filter.'))
+    ''')
+    md('''
+    ## 13. Before/after summary and validation
     Missingness and uncertain records are preserved, not claimed to be solved by deleting them. These are actual captured results; the database retains the original evidence behind each decision.
     ''')
     code('''
@@ -322,10 +410,10 @@ def build():
     print('All displayed checks pass; raw pages and PostgreSQL derivatives remain stored.')
     ''')
     md('''
-    ## 13. Exact access points and five-minute video path
+    ## 14. Exact access points and five-minute video path
     The following locators intentionally omit credentials. Keep them in your local `.env`. Access from this machine is verified; teammates still need their own authorized network/database access.
 
-    Suggested recording: **0:00–0:35** section 1 storage diagram; **0:35–1:10** original JSON and collection counts; **1:10–2:10** sections 4–6 MongoDB cleaning and cents example; **2:10–3:00** BLS/O*NET before/after; **3:00–4:05** duplicate grouping and schema; **4:05–5:00** integrated rows, QA and sampling limits.
+    Suggested recording uses the storage diagram at **0:00–0:35**, original JSON and counts at **0:35–1:10**, MongoDB cleaning and cents conversion at **1:10–2:10**, BLS/O*NET cleaning at **2:10–3:00**, duplicate grouping and schema at **3:00–4:05**, and one cleaned-data figure from section 12 at **4:05–5:00**. State the denominator and takeaway shown in that caption.
     ''')
     code('''
     display(pd.DataFrame([
@@ -351,6 +439,7 @@ def build():
     .\\.venv\\Scripts\\python.exe scripts/ingest_headcount_mongo.py
     .\\.venv\\Scripts\\python.exe scripts/audit_data.py
     .\\.venv\\Scripts\\python.exe scripts/audit_mongodb.py
+    .\\.venv\\Scripts\\python.exe scripts/build_analytics.py
     .\\.venv\\Scripts\\python.exe scripts/build_walkthrough.py
     ```
 

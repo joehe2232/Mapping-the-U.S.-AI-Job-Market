@@ -140,14 +140,25 @@ Local original files are ignored by Git. MongoDB now gives the team a cloud copy
 
 Open the executed notebook in VS Code/Jupyter and select the repository's `.venv` interpreter to rerun. Install `requirements-notebook.txt` if needed. Saved outputs and the HTML copy are sufficient for reading/recording; do not display `.env` or connection-string values.
 
-The notebook contains inline MongoDB aggregation and SQL preview cells, before/after tables, storage/schema diagrams, a duplicate-handling chart, integrated result samples and a five-minute video route. Its normal Run All is read-only for both databases. Production `.py`/`.sql` files remain the reusable implementation; teammates do not need to manually execute separate SQL files for the walkthrough.
+The notebook contains inline MongoDB aggregation and SQL previews, before/after examples, diagrams, captioned figures and a five-minute video route. Run All reads both databases, including the published `analytics` release for the section 12 figures. The saved notebook and HTML contain the actual results for offline viewing.
 
 To rebuild the MongoDB portion and validate it:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/ingest_headcount_mongo.py
 .\.venv\Scripts\python.exe scripts/audit_mongodb.py
+.\.venv\Scripts\python.exe scripts/build_analytics.py
 .\.venv\Scripts\python.exe scripts/build_walkthrough.py
 ```
 
 The original PostgreSQL audit has 19 passing assertions; MongoDB/cross-store validation adds 11 passing checks. It compares **every** salary key/value/eligibility flag, not a small example. All 304 original files remain unchanged, and both datastores retain their raw/processed separation. See the detailed [audit](MILESTONE2_DATA_AUDIT.md) and [dictionary](DATA_DICTIONARY.md) for limitations and relation grains.
+
+### Cleaned-data figures
+
+Section 12 of the [initial walkthrough](../notebooks/Milestone2_Data_Walkthrough.ipynb) explains why each chart was made and what it shows. Use the PNGs in the recording or the SVGs when resizing for the report.
+
+| Figure | What to point out | Download |
+|---|---|---|
+| Cleaned ad cohort | The number of ads in each role and the share with a known description, skill mention or comparable pay. All three marks use that role's ad-group total. | [PNG](figures/cleaned_ad_cohort.png) · [SVG](figures/cleaned_ad_cohort.svg) |
+| Pay range quality | The shares of source money entries that qualified and the reasons others fell outside the annual USD comparison. | [PNG](figures/cleaned_pay_range_quality.png) · [SVG](figures/cleaned_pay_range_quality.svg) |
+| Metro coverage | The share of location entries with a verified metro and the number of metros attached to each ad group before and after applying the sampled-state filter. | [PNG](figures/cleaned_metro_coverage.png) · [SVG](figures/cleaned_metro_coverage.svg) |
